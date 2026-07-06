@@ -1,0 +1,112 @@
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background: #cfe8b4;
+}
+
+.container {
+    max-width: 400px;
+    margin: 20px auto;
+    padding: 0 15px;
+}
+
+.header {
+    background: #d9d9d9;
+    padding: 20px;
+    border-bottom-right-radius: 30px;
+    text-align: center;
+    /* Animasi muncul dari atas */
+    animation: slideDown 0.8s ease-out;
+}
+
+.saldo {
+    margin-top: 10px;
+    background: #fff;
+    padding: 10px;
+    border-radius: 10px;
+    display: inline-block;
+    font-weight: bold;
+    /* Animasi berdenyut halus */
+    animation: pulseSaldo 2s infinite;
+}
+
+/* --- ANIMASI MENU --- */
+.menu {
+    display: flex;
+    justify-content: space-between;
+    margin: 20px 0;
+    gap: 10px;
+}
+
+.menu-item {
+    flex: 1;
+    text-align: center;
+    color: black;
+    text-decoration: none;
+    transition: transform 0.2s ease;
+}
+
+/* Efek saat menu ditekan/hover */
+.menu-item:hover {
+    transform: translateY(-5px);
+}
+
+.icon {
+    background: #ffd27f;
+    padding: 15px;
+    border-radius: 50%;
+    font-size: 24px;
+    display: inline-block;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    /* Animasi membal otomatis */
+    animation: bounce 3s infinite ease-in-out;
+}
+
+/* --- ANIMASI CARD TRANSAKSI --- */
+.card {
+    background: #f3d4a3;
+    padding: 15px;
+    border-radius: 15px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    border: none;
+    /* Animasi muncul dari bawah satu per satu */
+    animation: fadeInUp 0.5s ease forwards;
+}
+
+.plus { color: green; font-weight: bold; }
+.minus { color: red; font-weight: bold; }
+
+/* 🔥 FIX LINK BIRU */
+a {
+    text-decoration: none;
+    color: black;
+}
+
+/* --- DEFINISI ANIMASI (KEYFRAMES) --- */
+
+/* Efek Membal untuk Icon */
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+/* Efek Berdenyut untuk Saldo */
+@keyframes pulseSaldo {
+    0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7); }
+    70% { box-shadow: 0 0 0 10px rgba(255, 255, 255, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
+}
+
+/* Muncul dari Atas */
+@keyframes slideDown {
+    from { transform: translateY(-100%); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* Muncul dari Bawah */
+@keyframes fadeInUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
